@@ -13,6 +13,8 @@ Short answer: each bank keeps its balances on its own chain, and the trade itsel
 | Network operator | Every Enygma transfer and swap term, decrypted | Nothing hidden from it, but it holds view keys, not spend keys |
 | Public outsiders on the Hub | Swap started, completed, cancelled or expired events (tagged with a shared id), NFT deposits and withdrawals, mints and burns | Enygma amounts |
 
+![Who sees what in a Rayls bank-to-bank swap](who_sees_what.png)
+
 Open point: the DvP page does not say whether the Hub hides the identities of the two parties. I do not claim it does.
 
 Caveat from the docs: with two participants, each bank knows the other is its only possible counterparty. The docs recommend at least four participants.
@@ -51,6 +53,18 @@ I did not run a swap. This part is documented, not tested.
 - The testnet RPC and explorer are run by Rayls, so they are not independent. The Ethereum reads use an independent public node.
 - The operator reads everything. The privacy here is between banks and from outsiders, not from the operator.
 - Docs pages are dated 22 Oct to 25 Nov 2026 and may change.
+
+## Decision checklist for compliance teams (my questions, built from the docs above)
+
+1. Can your institution accept that the network operator reads every transfer and swap term? The docs say it holds view keys, not spend keys.
+2. Will the network have at least four participants? With two, each bank knows the other is its only counterparty.
+3. Do you need the parties' identities hidden, not only the amounts? The docs do not say, so confirm with Rayls before relying on it.
+4. Is your asset supported? Enygma tokens against ERC-721 and fungible ERC-1155 are available. Non-fungible ERC-1155, auctions and brokers are not.
+5. Are the two banks on separate chains? DvP within a single Sovereign ledger is not supported.
+6. Is a swap window of two days by default (more than 5 hours, less than 14 days) workable for your settlement cycle?
+7. Do you need an auditor beyond the operator? DvP-specific auditors are listed as not available.
+
+One line of general background, not a Rayls claim: on a plain permissioned chain where all members share one ledger, every member holds the same data unless a separate privacy layer is added, so balances are not hidden from each other by default.
 
 ## Quick check (10 seconds)
 
