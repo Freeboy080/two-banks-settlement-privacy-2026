@@ -1,0 +1,10 @@
+Step 1: connecting to https://testnet-rpc.rayls.com
+  chain id: 7295799 (matches)
+Step 2: choosing the block first
+PINNED block 30026774 at 2026-12-24T08:17:55.000Z
+Step 3: owner contract 0xbf099175a241194c38e977735d59ccb22596d775 | code bytes 4373
+  getThreshold(): not present
+  getOwners() count: not present
+  getMinDelay(): not present
+  owner(): not present
+Done. Signer addresses are not printed.

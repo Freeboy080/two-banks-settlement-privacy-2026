@@ -1,0 +1,19 @@
+Step 1: connecting to https://testnet-rpc.rayls.com
+  chain id: 7295799 (matches)
+Step 2: choosing the block first
+PINNED block 30026565 at 2026-12-24T08:16:00.000Z
+Step 3: token at the RLS address: symbol RLS, decimals 18
+Step 4: public balances (my address 0xb1a36312d5e4e1e0ba1def3376c2640f7524cee6, vault 0x9c5ad5e5ea5b5910e7fd1e1cc7b70ce0e4bf06c2)
+  just before shield (block 28135249)
+    my balanceOf: 1754.0387248 | my native: n/a (state not available)
+    vault balanceOf: 123605.265406335498569919 | vault native: n/a (state not available)
+  at shield block (block 28135250)
+    my balanceOf: 1754.0387248 | my native: n/a (state not available)
+    vault balanceOf: 123605.265406335498569919 | vault native: n/a (state not available)
+  pinned now (block 30026565)
+    my balanceOf: 1754.0387248 | my native: 5.0
+    vault balanceOf: 123605.265406335498569919 | vault native: 1364.517686573566084783
+Step 5: change across the shield block (it also includes any other transaction in that block)
+  my balanceOf change: 0.0
+  vault balanceOf change: 0.0
+Done. All calls were eth_call or balance reads.

@@ -1,0 +1,56 @@
+Step 1: connecting to https://testnet-rpc.rayls.com
+  chain id: 7295799 (matches the Enygma Public testnet)
+Step 2: choosing the block first
+PINNED block 30025454 at 2026-12-24T08:05:51.000Z
+Step 3: finding my address from the register transaction
+  candidates: 0x0b5d2d03449df2d00ebefefe0b010c2ff02fcb0a, 0xb1a36312d5e4e1e0ba1def3376c2640f7524cee6, 0x71af09966cbed4434cca97c40fa38b8083548b95, 0x0000000000000000000000000000000000000000
+  isRegistered(0x0b5d2d03449df2d00ebefefe0b010c2ff02fcb0a): false
+  isRegistered(0xb1a36312d5e4e1e0ba1def3376c2640f7524cee6): true
+  using as mine: 0xb1a36312d5e4E1E0bA1DeF3376C2640f7524CeE6
+  fresh address: 0x9DD6999631c3811a33FA48c299e3567c577967F3
+
+Step 4: EnygmaRelay 0x57029f958917c80db8cce0ab02d380fe9778b6c3
+  explorer name: EnygmaRelay | view functions in ABI: 7
+  view names like balance, supply or total: none
+  isTarget(address): mine=[false] | fresh=[false]
+  owner(): ["0xBf099175a241194C38E977735D59CCb22596d775"] | 4373 code bytes
+
+Step 5: UserRegistry 0xa473291ffb33e2276f364fae169f03c4406719e9
+  explorer name: UserRegistryProxy | view functions in ABI: 20
+  view names like balance, supply or total: none
+  auditorPublicKey(): ["0xb5a63e56ca8d9fc28232a8ae8545c401c3b700236775a55150f747ca838e531960896830a7347248f84980e127b4f27a6b8202cca0 | 0 code bytes
+  getAuditCiphertexts(address): mine=["0x85d4bb24f9500a9e4f02c3719d3535605518452f8277aa874e1f561e7155c8750e0de17076dbe12aaebbe73d41b5cf06031d2d014a | fresh=reverted
+  getAuditorAccounts(): [["0x71AF09966CBED4434ccA97c40Fa38B8083548B95","0x3bffB10F6F17F15164Fbc0416f1Bc42C56b2C191","0xD04004A3715f842 | 0 code bytes
+  getAuditorEntry(address): mine=[false,"0x","0x","0x"] | fresh=[false,"0x","0x","0x"]
+  getKeys(address): mine=["3117367588278855435382080541152209495916334248193510479037549465469534622287","0xa1b393a370c20d752709e95d454 | fresh=reverted
+  getUserIndex(address): mine=["588"] | fresh=reverted
+  isAuditor(address): mine=[false] | fresh=[false]
+  isRegistered(address): mine=[true] | fresh=[false]
+  isTrustedForwarder(address): mine=[false] | fresh=[false]
+  owner(): ["0xBf099175a241194C38E977735D59CCb22596d775"] | 4373 code bytes
+  usernameOf(address): mine=["freeboy-a"] | fresh=[""]
+
+Step 6: SharedVault 0x9c5ad5e5ea5b5910e7fd1e1cc7b70ce0e4bf06c2
+  explorer name: SharedVaultProxy | view functions in ABI: 56
+  view names like balance, supply or total: none
+  DEFAULT_ADMIN_ROLE(): ["0x0000000000000000000000000000000000000000000000000000000000000000"] | 0 code bytes
+  DEFAULT_OWNER_ROLE(): ["0xef9601d24635ad31384c7350515a0fc1278494eeac14501e1be3d265f369a3be"] | 0 code bytes
+  VK_ID_ERC20_JOINSPLIT_RELAYER(): ["3"]
+  isTrustedForwarder(address): mine=[false] | fresh=[false]
+
+Step 7: RlsGasForwarder 0xeb3aa5e1e20e29c73148909d8582a41a32d68046
+  explorer name: RlsGasForwarder | view functions in ABI: 14
+  view names like balance, supply or total: none
+  isTarget(address): mine=[false] | fresh=[false]
+  nonces(address): mine=["2"] | fresh=["0"]
+  owner(): ["0xBf099175a241194C38E977735D59CCb22596d775"] | 4373 code bytes
+  relayer(): ["0xa5f0C684EB49866a9f62f901Cd85f98a19DA0Ac8"] | 0 code bytes
+  treasury(): ["0x71AF09966CBED4434ccA97c40Fa38B8083548B95"] | 0 code bytes
+  vaultKind(address): mine=["0"] | fresh=["0"]
+
+Step 8: PublicSender 0x2f91e71ea5636e96f7b78807beb3135a82eb690c
+  explorer name: PublicSender | view functions in ABI: 1
+  view names like balance, supply or total: none
+  isTrustedForwarder(address): mine=[false] | fresh=[false]
+
+Done. Address-argument views called: 14. All calls were eth_call at block 30025454.

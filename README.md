@@ -1,0 +1,78 @@
+# How can two banks settle tokenized assets on-chain without revealing their balances to each other?
+
+Short answer: each bank keeps its balances on its own chain, and the trade itself settles in one atomic transaction on a shared hub where amounts are hidden behind commitments. Rayls documents this design as Enygma DvP on a Private Network. I read the docs, compared them with four other approaches, and ran my own read-only checks. Everything is labelled as documented or tested.
+
+![How a trade settles between two banks on Rayls](settle_diagram.png)
+
+## Who sees what (my own synthesis of the Rayls docs, not an official table)
+
+| Party | Sees | Does not see |
+|---|---|---|
+| The other bank | Its own balance. The swap terms, which are encrypted for the counterparty | The other bank's balances |
+| Other network members | That activity happened | Amounts, and who receives each payment |
+| Network operator | Every Enygma transfer and swap term, decrypted | Nothing hidden from it, but it holds view keys, not spend keys |
+| Public outsiders on the Hub | Swap started, completed, cancelled or expired events (tagged with a shared id), NFT deposits and withdrawals, mints and burns | Enygma amounts |
+
+Open point: the DvP page does not say whether the Hub hides the identities of the two parties. I do not claim it does.
+
+Caveat from the docs: with two participants, each bank knows the other is its only possible counterparty. The docs recommend at least four participants.
+
+## How it settles (documented)
+
+- Each side's asset is locked in a vault on the Private Network Hub.
+- One Hub transaction spends both coins and creates the new ones, so both legs settle or neither does.
+- Swap validity defaults to two days. It must be more than 5 hours and less than 14 days.
+- Available per the docs: Enygma tokens against ERC-721, and against fungible ERC-1155 IDs.
+- Not available per the docs: non-fungible ERC-1155, auctions, brokers, payment in non-Enygma tokens, and DvP within a single Sovereign ledger.
+
+I did not run a swap. This part is documented, not tested.
+
+## Other approaches, same question
+
+- Canton: atomic DvP in one transaction with sub-transaction privacy. Each party sees only its part. Trades that use the Global Synchronizer expose some transactions to Super Validators. Dedicated synchronizers keep full sub-transaction privacy. (Canton docs, undated; Canton blog, 14 Aug 2025)
+- Zama ERC-7984: confidential token standard using encrypted balances (FHE). Draft ERC, created 2025-07-03. Wrap amounts and addresses are public, and decryption is done by a committee of KMS operators (L2BEAT).
+- LF Decentralized Trust Paladin: Pente privacy groups, Zeto ZKP tokens and Noto notarized tokens. Bank of Korea joined the foundation as its 10th central bank member on 11 Nov 2025.
+- Project Agora: a BIS and IIF prototype report published 27 May 2026. Context only, I did not test it.
+
+## What I checked myself
+
+| Claim | Proof file | Block | Status |
+|---|---|---|---|
+| Zama cUSDC wrapper is registered, pooled total is public, per-holder balances are handles | step1_output.txt | Ethereum 26,698,823 (2026-12-24 07:44:23 UTC) | Tested |
+| Rayls Enygma contracts expose no balance, supply or total view. The auditor key is stored in UserRegistry | step2_output.txt | Rayls testnet 30,025,454 (2026-12-24 08:05:51 UTC) | Tested |
+| The testnet vault holds RLS tokens publicly (123,605.27 RLS) | step3_output.txt | Rayls testnet 30,026,565 (2026-12-24 08:16:00 UTC) | Tested |
+| The owner contract of the Enygma contracts has code, type not identified | step4_output.txt | Rayls testnet 30,026,774 (2026-12-24 08:17:55 UTC) | Tested, type unknown |
+
+## What this does not show
+
+- Step 3 also tried a before and after comparison around a shield. It is invalid, because the token precompile ignores the block tag and returned identical values. I do not use it.
+- I did not run a DvP swap and did not test Sovereign DvP.
+- I could not identify the owner contract type, so I do not call it a multisig.
+- The testnet RPC and explorer are run by Rayls, so they are not independent. The Ethereum reads use an independent public node.
+- The operator reads everything. The privacy here is between banks and from outsiders, not from the operator.
+- Docs pages are dated 22 Oct to 25 Nov 2026 and may change.
+
+## Quick check (10 seconds)
+
+    npm install
+    node step1_confidential_read.js
+
+## Reproduce
+
+Needs Node 18 or later. Run `npm install` once in this folder, then run each script:
+
+    node step1_confidential_read.js
+    node step2_enygma_views.js
+    node step3_pool_and_shield.js
+    node step4_owner.js
+
+Free public nodes keep only about 128 recent blocks of state. Run the steps in one go, or use an archive RPC, or old blocks will fail.
+
+## Sources
+
+- Rayls Enygma private DvP: https://docs.rayls.com/docs/enygma-private-dvp?utm_source=github&utm_medium=community&utm_campaign=the_rail&utm_content=freeboy080
+- How Enygma works: https://docs.rayls.com/docs/how-enygma-works?utm_source=github&utm_medium=community&utm_campaign=the_rail&utm_content=freeboy080
+- Privacy in a Private Network: https://docs.rayls.com/docs/evm-privacy?utm_source=github&utm_medium=community&utm_campaign=the_rail&utm_content=freeboy080
+- Enygma privacy and auditing: https://docs.rayls.com/docs/enygma-privacy-and-auditing?utm_source=github&utm_medium=community&utm_campaign=the_rail&utm_content=freeboy080
+- Canton use cases: https://docs.canton.network/overview/understand/use-cases
+- ERC-7984: https://zama.org/erc-7984

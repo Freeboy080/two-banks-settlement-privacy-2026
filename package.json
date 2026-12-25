@@ -1,0 +1,9 @@
+{
+  "name": "two-banks-settlement-privacy-check",
+  "version": "1.0.0",
+  "private": true,
+  "description": "What can a counterparty bank read about another bank's balance? Reads at pinned blocks",
+  "dependencies": {
+    "ethers": "^6.13.0"
+  }
+}

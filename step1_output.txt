@@ -1,0 +1,27 @@
+Step 1: connecting to https://ethereum-rpc.publicnode.com
+Step 2: choosing the finalized block first
+PINNED block 26698823 at 2026-12-24T07:44:23.000Z
+Step 3: the confidential wrapper listed by Zama: 0xe978F22157048E5DB8E5d07971376e86671672B2
+  name(): Confidential USDC
+  symbol(): cUSDC
+  decimals(): 6
+Step 4: is it valid in the official registry 0xeb5015fF021DB115aCe010f23F55C2591059bBA0?
+  isConfidentialTokenValid: true
+Step 5: the plain token underneath
+  underlying(): 0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48
+  name(): USD Coin
+  symbol(): USDC
+  balanceOf(wrapper contract): 2075984.912375 (a plain number anyone can read)
+Step 6: totals on the wrapper
+  inferredTotalSupply(): 2075984.912375
+  confidentialTotalSupply(): 0x018c371b4fecf30a0465ed5514a5e4c291207ed191ff00000000000000010500
+Step 7: finding one recent holder in ConfidentialTransfer logs
+  last 2000 blocks: 23 logs
+  holder (masked): 0x2069...76fe
+  confidentialBalanceOf(holder): 0xd9f9d243d2f66486ce59e59ebe07519aa2088d8efcff00000000000000010500
+  that value is a 32-byte handle, not an amount
+Step 8: a fresh address
+  fresh: 0x50dd341C5Ed58fEC76a6f141A0bc45483571F4d4
+  confidentialBalanceOf(fresh): 0x0000000000000000000000000000000000000000000000000000000000000000
+  plain balanceOf(fresh): 0
+Done. All calls were eth_call or log reads at block 26698823.
