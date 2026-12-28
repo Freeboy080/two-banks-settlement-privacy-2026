@@ -1,0 +1,30 @@
+step 1/6 reading the transaction and receipt by hash
+  my send: freeboy-a (0xb1a36312d5e4E1E0bA1DeF3376C2640f7524CeE6) to freeboy-dev, amount 0.5 USDr, shielded, in the Enygma Public testnet app
+  hash: 0xaad7791e49c8871d764d12b4db8a94d5601168621145e66d5790ce29899feec9
+  block: 30654403 | time (UTC): 2026-12-28T07:45:22.000Z
+  status: ok
+  sent by: 0xa5f0C684EB49866a9f62f901Cd85f98a19DA0Ac8 (the Enygma relayer)
+  to: 0x57029f958917C80Db8cce0ab02d380fE9778B6c3
+  selector: 0x28fbd055 | input bytes: 6788 | gas used: 2046608
+step 2/6 counting the public events
+  PriceUsed: 1
+  Nullifier: 2
+  Commitment: 3
+  EncryptedNote: 3
+  FeePaidOut: 1
+  Transfer: 3
+  FeeSettled: 1
+step 3/6 reading the fee token
+  fee token: 0x07e17E17e17E17e17e17e17E17E17E17E17e17EA | symbol: RLS
+step 4/6 decoding the fee and token events (amounts in RLS)
+  FeePaidOut: to 0x57029f958917C80Db8cce0ab02d380fE9778B6c3 amount 144.698778261480129196
+  Transfer: from 0x9C5Ad5e5Ea5b5910E7fD1E1CC7b70ce0e4bF06c2 to 0x57029f958917C80Db8cce0ab02d380fE9778B6c3 value 144.698778261480129196
+  Transfer: from 0x57029f958917C80Db8cce0ab02d380fE9778B6c3 to 0x71AF09966CBED4434ccA97c40Fa38B8083548B95 value 18.873753686280016852
+  Transfer: from 0x57029f958917C80Db8cce0ab02d380fE9778B6c3 to 0xa5f0C684EB49866a9f62f901Cd85f98a19DA0Ac8 value 125.825024575200112344
+  FeeSettled: amount 144.698778261480129196 | relayerPart 125.825024575200112344 | treasuryPart 18.873753686280016852
+step 5/6 searching all public data for what I know
+  sender freeboy-a address: not found
+  receiver freeboy-dev address: not found
+  amount 0.5 as a 32-byte value: not found
+step 6/6 done
+  explorer: https://testnet-explorer.rayls.com/tx/0xaad7791e49c8871d764d12b4db8a94d5601168621145e66d5790ce29899feec9

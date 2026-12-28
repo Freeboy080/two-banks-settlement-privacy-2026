@@ -44,6 +44,20 @@ I did not run a swap. This part is documented, not tested.
 | Rayls Enygma contracts expose no balance, supply or total view. The auditor key is stored in UserRegistry | step2_output.txt | Rayls testnet 30,025,454 (2026-12-24 08:05:51 UTC) | Tested |
 | The testnet vault holds RLS tokens publicly (123,605.27 RLS) | step3_output.txt | Rayls testnet 30,026,565 (2026-12-24 08:16:00 UTC) | Tested |
 | The owner contract of the Enygma contracts has code, type not identified | step4_output.txt | Rayls testnet 30,026,774 (2026-12-24 08:17:55 UTC) | Tested, type unknown |
+| My own shielded send shows no sender, receiver or amount in public data | step5_output.txt, step 5 | Rayls testnet 30,654,403 (2026-12-28 07:45:22 UTC) | Tested |
+
+## My own shielded transfer (tested)
+
+On 28 Dec 2026 I sent 0.5 USDr between two of my own accounts in the Enygma Public testnet app, from freeboy-a to freeboy-dev. I know the sender, the receiver and the amount, so I could check what the public transaction shows.
+
+- Transaction: 0xaad7791e49c8871d764d12b4db8a94d5601168621145e66d5790ce29899feec9
+- Rayls testnet block 30,654,403, 2026-12-28 07:45:22 UTC. Explorer: https://testnet-explorer.rayls.com/tx/0xaad7791e49c8871d764d12b4db8a94d5601168621145e66d5790ce29899feec9
+- The transaction was sent by the Enygma relayer, not by my account.
+- My sender address, the receiver address and the amount 0.5 do not appear in the transaction data or its events. Proof: step5_output.txt, step 5.
+- What is public: 2 nullifiers, 3 commitments, 3 encrypted notes, and a fee of about 144.7 RLS (test tokens) split between the relayer and the treasury (step 4).
+- This matches the docs: outsiders see that a shielded payment happened, not the sender, receiver or amount.
+
+What this does not show: it is one transfer on a testnet with test tokens. "Not found" means there is no readable copy of those values in the public data. It does not prove the cryptography. On testnet Rayls is the auditor and can read. Registering, shielding and unshielding are public by design. I did not run a public control transfer. My reading of which note was the payment and which paid the fee is a guess.
 
 ## What this does not show
 
@@ -79,6 +93,7 @@ Needs Node 18 or later. Run `npm install` once in this folder, then run each scr
     node step2_enygma_views.js
     node step3_pool_and_shield.js
     node step4_owner.js
+    node step5_my_shielded_send.js 0x66c07D54783bf8d38433A9FEEACFAD95807b5553
 
 Free public nodes keep only about 128 recent blocks of state. Run the steps in one go, or use an archive RPC, or old blocks will fail.
 
@@ -90,3 +105,5 @@ Free public nodes keep only about 128 recent blocks of state. Run the steps in o
 - Enygma privacy and auditing: https://docs.rayls.com/docs/enygma-privacy-and-auditing?utm_source=github&utm_medium=community&utm_campaign=the_rail&utm_content=freeboy080
 - Canton use cases: https://docs.canton.network/overview/understand/use-cases
 - ERC-7984: https://zama.org/erc-7984
+
+Disclosure: I am a Rayls ambassador and a contributor to The Rail program. I wrote this for The Rail Deep Answer quest, and links to Rayls pages carry tracking parameters for that reason.
